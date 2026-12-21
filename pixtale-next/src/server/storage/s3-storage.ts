@@ -16,7 +16,7 @@ const UPLOAD_URL_EXPIRES = 60 * 60;
 class S3StorageStrategy implements StorageStrategy {
 
   // 根据存储配置创建 S3 客户端。直传签名关闭默认校验和，避免浏览器 PUT 对不上签名。
-  private createClient(storage: Storage, presign = false) {
+  private createClient(storage: Storage) {
     const region = storage.region?.trim() || 'auto';
     const endpoint = formatHttpUrl(storage.endpoint);
     const accessKeyId = storage.accessKey?.trim();
@@ -34,10 +34,8 @@ class S3StorageStrategy implements StorageStrategy {
         accessKeyId,
         secretAccessKey
       },
-      ...(presign ? {
-        requestChecksumCalculation: 'WHEN_REQUIRED' as const,
-        responseChecksumValidation: 'WHEN_REQUIRED' as const,
-      } : {}),
+      requestChecksumCalculation: 'WHEN_REQUIRED',
+      responseChecksumValidation: 'WHEN_REQUIRED',
     });
   }
 
@@ -163,7 +161,7 @@ class S3StorageStrategy implements StorageStrategy {
 
   // 为多个对象生成临时 PUT 地址。
   async getUploadUrl(files: StorageUploadObject[], storage: Storage): Promise<StorageUploadUrl[]> {
-    const client = this.createClient(storage, true);
+    const client = this.createClient(storage);
     const bucket = storage.bucket?.trim();
 
     if (!bucket) {
