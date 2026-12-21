@@ -1,4 +1,4 @@
-import { bindings, defineConfig, defineWorker, triggers } from "cf/config";
+import { bindings, defineConfig, defineWorker } from "cf/config";
 
 export default defineConfig({
   worker: defineWorker({
@@ -18,9 +18,6 @@ export default defineConfig({
         "!/assets/*",
       ],
     },
-    triggers: [
-      triggers.scheduled({ schedule: "*/10 * * * *" }),
-    ],
     env: {
       ASSETS: bindings.assets(),
       DB: bindings.d1({ id: process.env.D1_DATABASE_ID || undefined }),
