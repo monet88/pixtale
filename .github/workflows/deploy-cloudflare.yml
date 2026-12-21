@@ -94,3 +94,4 @@ jobs:
           # Hide workers.dev URLs in the deployment log.
           pnpm exec cf deploy --prebuilt --secrets-file "$secrets_file" 2>&1 |
             sed -E 's#https?://([[:alnum:]-]+\.)+workers\.dev([/?\#][^[:space:]\x1b)<]*)?#[workers.dev URL hidden]#g'
+
